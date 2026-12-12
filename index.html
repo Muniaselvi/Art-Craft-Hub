@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover digital art and unique handmade crafts at ART & CRAFT HUB.">
+  <title>ART & CRAFT HUB | Create. Discover. Sell.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A home for original art and handmade treasures <span>✦</span> Made with imagination</div>
+  <header class="site-header">
+    <a class="brand" href="#home" data-view="home"><span class="brand-mark">✳</span><span>ART <i>&</i> CRAFT <b>HUB</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="nav-link active" data-view="home">Home</a>
+      <a href="#marketplace" class="nav-link" data-view="marketplace">Marketplace</a>
+      <a href="#sell" class="nav-link" data-view="sell">Sell your work</a>
+      <a href="#about" class="nav-link" data-view="about">Our story</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="wishlistShortcut" aria-label="Open wishlist">♡ <span id="wishlistCount">0</span></button>
+      <button class="button button-dark button-small" data-view="sell">Start selling <span>↗</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="view active-view" id="homeView">
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE CREATIVE MARKETPLACE</p>
+          <h1>Where creativity<br>finds <em>its home.</em></h1>
+          <p class="hero-description">Discover thoughtful digital art and one-of-a-kind handmade pieces, made by independent creators with a story to share.</p>
+          <div class="hero-actions"><button class="button button-dark" data-view="marketplace">Explore the collection <span>↗</span></button><button class="text-button" data-view="sell">I'm a creator <span>→</span></button></div>
+          <div class="hero-note"><span class="avatar-stack"><i>✿</i><i>✧</i><i>◒</i></span><span><strong>A creative community</strong><br>for makers and art lovers</span></div>
+        </div>
+        <div class="hero-art"><div class="hero-image-main"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=1100&q=85" alt="Colourful abstract artwork"></div><div class="hero-sticker">MADE<br>WITH<br><b>LOVE ✳</b></div><div class="hero-caption"><span>01 / ORIGINAL CREATIONS</span><span>Art with a human touch.</span></div></div>
+      </section>
+      <section class="category-strip section-wrap">
+        <div><span class="category-symbol lavender">✳</span><span><b>Digital art</b><small>Illustrations & prints</small></span></div>
+        <div><span class="category-symbol peach">❋</span><span><b>Handmade crafts</b><small>Objects made with care</small></span></div>
+        <div><span class="category-symbol mint">✺</span><span><b>Independent makers</b><small>Support creative talent</small></span></div>
+      </section>
+      <section class="featured-section section-wrap">
+        <div class="section-heading"><div><p class="eyebrow">A LITTLE INSPIRATION</p><h2>Made to make you <em>feel.</em></h2></div><button class="text-button" data-view="marketplace">View all 40 creations <span>→</span></button></div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </section>
+      <section class="creator-banner section-wrap"><div class="banner-decoration">✳</div><div><p class="eyebrow">YOUR IDEAS BELONG HERE</p><h2>Make something.<br><em>Share it with the world.</em></h2></div><button class="button button-light" data-view="sell">Become a creator <span>↗</span></button></section>
+    </section>
+
+    <section class="view section-wrap page-view" id="marketplaceView">
+      <div class="page-heading"><p class="eyebrow">THE COLLECTION · 40 CREATIONS</p><h1>Find your next <em>favourite.</em></h1><p>Explore original digital art and handmade pieces from independent creators.</p></div>
+      <div class="market-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search art, pottery, illustration..."></label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All creations</option><option value="Digital Art">Digital art</option><option value="Handmade Craft">Handmade crafts</option></select><select id="sortFilter" aria-label="Sort products"><option value="newest">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+      <div class="results-line"><span id="resultsCount">40 creations</span><button class="text-button" id="clearFilters">Clear filters</button></div>
+      <div class="product-grid" id="marketGrid"></div><div class="empty-state hidden" id="emptyState"><span>✳</span><h3>No creations found</h3><p>Try another search or category.</p></div>
+    </section>
+
+    <section class="view section-wrap page-view" id="sellView">
+      <div class="page-heading"><p class="eyebrow">LET YOUR WORK BE SEEN</p><h1>Every creation has<br><em>a story.</em></h1><p>Share your art or handmade craft with people who will appreciate it.</p></div>
+      <div class="sell-layout">
+        <form class="listing-form" id="productForm"><input type="hidden" id="editingId"><div class="form-heading"><h2 id="formTitle">List your creation</h2><span class="form-step">YOUR CREATOR SPACE</span></div>
+          <label>What are you sharing?<select id="productCategory" required><option value="Digital Art">Digital Art</option><option value="Handmade Craft">Handmade Craft</option></select></label>
+          <label>Creation title<input id="productTitle" required maxlength="70" placeholder="e.g. Sunlit Garden — Digital Illustration"></label>
+          <label>Short description<textarea id="productDescription" required rows="4" maxlength="400" placeholder="Tell us what makes your creation special..."></textarea></label>
+          <div class="form-row"><label>Price (₹)<input id="productPrice" type="number" min="1" step="1" required placeholder="850"></label><label>Creator name<input id="creatorName" required maxlength="40" placeholder="Your name"></label></div>
+          <label>Image URL <span class="optional">(optional)</span><input id="productImage" type="url" placeholder="https://example.com/your-art.jpg"></label>
+          <p class="form-hint">Use a public image URL. Your new listing is saved in this browser in this frontend demo.</p>
+          <div class="form-actions"><button class="button button-dark" type="submit" id="submitProduct">Publish creation <span>↗</span></button><button class="text-button hidden" type="button" id="cancelEdit">Cancel edit</button></div><p class="form-message" id="formMessage" role="status"></p>
+        </form>
+        <aside class="sell-aside"><div class="aside-art">✿</div><p class="eyebrow">A NOTE TO CREATORS</p><h3>Your creativity<br>deserves a <em>spotlight.</em></h3><p>Whether you make digital illustrations or hand-shaped objects, this is a place to share your work and connect with art lovers.</p><div class="aside-rule"></div><p class="small-note">This version uses browser LocalStorage for demonstration. Backend, database, secure accounts and RAG AI will be added in later development phases.</p></aside>
+      </div>
+      <section class="my-listings"><div class="section-heading"><div><p class="eyebrow">YOUR WORK</p><h2>Your <em>listings.</em></h2></div></div><div class="product-grid" id="myListingsGrid"></div></section>
+    </section>
+
+    <section class="view section-wrap page-view" id="wishlistView"><div class="page-heading"><p class="eyebrow">SAVED WITH LOVE</p><h1>Your little <em>collection.</em></h1><p>Creations you have saved for later.</p></div><div class="product-grid" id="wishlistGrid"></div><div class="empty-state hidden" id="wishlistEmpty"><span>♡</span><h3>Your wishlist is waiting</h3><p>Tap the heart on a creation to save it here.</p><button class="button button-dark" data-view="marketplace">Explore creations</button></div></section>
+
+    <section class="view section-wrap page-view" id="aboutView"><div class="page-heading"><p class="eyebrow">OUR STORY</p><h1>Creativity brings us <em>together.</em></h1><p>ART & CRAFT HUB celebrates the imagination, skill and care behind every original creation.</p></div><div class="about-panel"><div class="about-art">✳<br><span>CREATE<br>WITH HEART</span></div><div><p class="eyebrow">MORE THAN A MARKETPLACE</p><h2>A place for ideas<br>to become <em>something real.</em></h2><p>We believe creativity should be shared and celebrated. Our vision is to bring digital artists, handmade creators and curious buyers into one welcoming space.</p><p>From a digital illustration to a carefully shaped ceramic piece, every creation has a person and a process behind it. Discover the work. Support the maker. Keep creativity moving.</p><button class="button button-dark" data-view="marketplace">Discover creations <span>↗</span></button></div></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#home" data-view="home"><span class="brand-mark">✳</span><span>ART <i>&</i> CRAFT <b>HUB</b></span></a><p>CREATE. DISCOVER. SELL.</p><span>© <span id="year"></span> ART & CRAFT HUB</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
