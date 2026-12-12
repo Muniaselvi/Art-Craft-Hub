@@ -458,6 +458,7 @@ function saveWishlist(items) { localStorage.setItem(STORAGE_WISHLIST, JSON.strin
 function escapeHTML(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function money(amount) { return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(amount)||0); }
 function toast(message) { const node=$("#toast"); node.textContent=message; node.classList.add("show"); clearTimeout(toast.timer); toast.timer=setTimeout(()=>node.classList.remove("show"),2300); }
+let pendingAfterLogin = null;
 function showView(name) {
   const allowed=["home","marketplace","sell","wishlist","about","cart","orders"]; if(!allowed.includes(name)) name="home";
   $$(".view").forEach(v=>v.classList.remove("active-view"));
@@ -536,13 +537,28 @@ function updateAccount(){
  const u=currentUser(); $("#accountButton").textContent=u?`${u.name} · ${u.role==="both"?"Buyer + Seller":u.role==="seller"?"Seller":"Buyer"}`:"Login";
  $("#cartCount").textContent=cart().reduce((n,x)=>n+x.qty,0);
 }
-function needLogin(){if(!currentUser()){$("#loginOverlay").classList.remove("hidden");return false}return true}
-function canSell(){if(!needLogin())return false;const r=currentUser().role;if(r==="buyer"){toast("Choose Seller or Both in your account to post creations.");return false}return true}
+function needLogin(afterLogin=null){
+ if(!currentUser()){$("#loginOverlay").classList.remove("hidden");pendingAfterLogin=afterLogin;return false}
+ return true;
+}
+function canSell(){
+ if(!needLogin(()=>{canSell();if(currentUser()?.role!=="buyer")showView("sell")}))return false;
+ const r=currentUser().role;
+ if(r==="buyer"){toast("To sell creations, sign in as Seller or Both from Login.");return false}
+ return true;
+}
+function showPurchasePopup(title,message){
+ $("#purchaseTitle").textContent=title;
+ $("#purchaseMessage").textContent=message;
+ $("#purchaseOverlay").classList.remove("hidden");
+}
 function addToCart(id,buyNow=false){
- if(!needLogin())return;const p=getProducts().find(x=>x.id===id);if(!p)return;
+ if(!needLogin(()=>addToCart(id,buyNow)))return;
+ const p=getProducts().find(x=>x.id===id);if(!p)return;
  const c=cart(), found=c.find(x=>x.id===id);if(found)found.qty++;else c.push({id,qty:1});
- writeBox(STORAGE_CART,c);updateAccount();toast(buyNow?"Added. Continue to your cart to checkout.":"Added to your cart.");
- if(buyNow)showView("cart");
+ writeBox(STORAGE_CART,c);updateAccount();renderCart();
+ if(buyNow){showPurchasePopup("Added to your bag!",`${p.title} has been added to your shopping bag. You can review it and continue to checkout.`);}
+ else toast("Added to your cart!");
 }
 function renderCart(){
  const c=cart(), ps=getProducts(), root=$("#cartItems");
@@ -603,10 +619,20 @@ $("#productForm").addEventListener("submit",e=>{
   resetForm(); renderAll(); showView("sell");
 });
 
-$("#loginForm").addEventListener("submit",e=>{e.preventDefault();writeBox(STORAGE_USER,{name:$("#loginName").value.trim(),role:$("#loginRole").value});$("#loginOverlay").classList.add("hidden");updateAccount();toast(`Welcome, ${$("#loginName").value.trim()}!`);});
+$("#loginForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=$("#loginName").value.trim();
+ if(!name){toast("Please enter your name to continue.");return;}
+ writeBox(STORAGE_USER,{name,role:$("#loginRole").value});
+ $("#loginOverlay").classList.add("hidden");updateAccount();toast(`Welcome, ${name}!`);
+ const action=pendingAfterLogin;pendingAfterLogin=null;if(action)action();
+});
 $("#accountButton").addEventListener("click",()=>{const u=currentUser();if(u){if(confirm("Sign out from this demo account?")){localStorage.removeItem(STORAGE_USER);$("#loginOverlay").classList.remove("hidden");updateAccount();}}else $("#loginOverlay").classList.remove("hidden");});
-$("#cartShortcut").addEventListener("click",()=>{if(needLogin())showView("cart")});
+$("#cartShortcut").addEventListener("click",()=>{if(needLogin(()=>showView("cart")))showView("cart")});
 $("#closeDetail").addEventListener("click",()=>$("#detailOverlay").classList.add("hidden"));
+$("#closePurchase").addEventListener("click",()=>$("#purchaseOverlay").classList.add("hidden"));
+$("#purchaseContinue").addEventListener("click",()=>$("#purchaseOverlay").classList.add("hidden"));
+$("#purchaseGoCart").addEventListener("click",()=>{$("#purchaseOverlay").classList.add("hidden");showView("cart")});
+$("#purchaseOverlay").addEventListener("click",e=>{if(e.target.id==="purchaseOverlay")$("#purchaseOverlay").classList.add("hidden")});
 $("#detailOverlay").addEventListener("click",e=>{if(e.target.id==="detailOverlay")$("#detailOverlay").classList.add("hidden")});
 document.addEventListener("click",e=>{if(e.target.id==="checkoutButton")checkout();});
 

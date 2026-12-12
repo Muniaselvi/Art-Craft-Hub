@@ -21,9 +21,12 @@
       <a href="#marketplace" class="nav-link" data-view="marketplace">Marketplace</a>
       <a href="#sell" class="nav-link" data-view="sell">Sell your work</a>
       <a href="#about" class="nav-link" data-view="about">Our story</a>
+      <a href="#orders" class="nav-link" data-view="orders">My purchases</a>
     </nav>
     <div class="header-actions">
       <button class="icon-button" id="wishlistShortcut" aria-label="Open wishlist">♡ <span id="wishlistCount">0</span></button>
+      <button class="icon-button" id="cartShortcut" aria-label="Open cart">🛒 <span id="cartCount">0</span></button>
+      <button class="button button-light button-small" id="accountButton">Login</button>
       <button class="button button-dark button-small" data-view="sell">Start selling <span>↗</span></button>
     </div>
   </header>
@@ -77,9 +80,43 @@
 
     <section class="view section-wrap page-view" id="wishlistView"><div class="page-heading"><p class="eyebrow">SAVED WITH LOVE</p><h1>Your little <em>collection.</em></h1><p>Creations you have saved for later.</p></div><div class="product-grid" id="wishlistGrid"></div><div class="empty-state hidden" id="wishlistEmpty"><span>♡</span><h3>Your wishlist is waiting</h3><p>Tap the heart on a creation to save it here.</p><button class="button button-dark" data-view="marketplace">Explore creations</button></div></section>
 
+
+
+    <section class="view section-wrap page-view" id="cartView">
+      <div class="page-heading"><p class="eyebrow">READY WHEN YOU ARE</p><h1>Your <em>shopping bag.</em></h1><p>Review your selected creations before checkout.</p></div>
+      <div id="cartItems" class="order-list"></div><div class="cart-summary" id="cartSummary"></div>
+    </section>
+    <section class="view section-wrap page-view" id="ordersView">
+      <div class="page-heading"><p class="eyebrow">YOUR CREATIVE PURCHASES</p><h1>My <em>purchases.</em></h1><p>All your checkout details and order history, in one place.</p></div>
+      <div id="ordersList" class="order-list"></div>
+    </section>
     <section class="view section-wrap page-view" id="aboutView"><div class="page-heading"><p class="eyebrow">OUR STORY</p><h1>Creativity brings us <em>together.</em></h1><p>ART & CRAFT HUB celebrates the imagination, skill and care behind every original creation.</p></div><div class="about-panel"><div class="about-art">✳<br><span>CREATE<br>WITH HEART</span></div><div><p class="eyebrow">MORE THAN A MARKETPLACE</p><h2>A place for ideas<br>to become <em>something real.</em></h2><p>We believe creativity should be shared and celebrated. Our vision is to bring digital artists, handmade creators and curious buyers into one welcoming space.</p><p>From a digital illustration to a carefully shaped ceramic piece, every creation has a person and a process behind it. Discover the work. Support the maker. Keep creativity moving.</p><button class="button button-dark" data-view="marketplace">Discover creations <span>↗</span></button></div></div></section>
   </main>
+
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm">
+      <div class="login-symbol">✳</div><p class="eyebrow">WELCOME TO YOUR CREATIVE SPACE</p>
+      <h2>ART <em>&</em> CRAFT HUB</h2><p>Create. Discover. Sell.</p>
+      <label>Your name<input id="loginName" required maxlength="40" placeholder="Enter your name"></label>
+      <label>How would you like to use the hub?
+        <select id="loginRole"><option value="buyer">I want to buy creations</option><option value="seller">I want to post and sell my creations</option><option value="both">Both – buy and sell</option></select>
+      </label>
+      <button class="button button-dark" type="submit">Continue to marketplace ↗</button>
+      <small>Demo login: your name and role are saved only in this browser.</small>
+    </form>
+  </div>
+  <div class="detail-overlay hidden" id="detailOverlay"><div class="detail-modal"><button class="modal-x" id="closeDetail">×</button><div id="detailContent"></div></div></div>
   <footer class="site-footer"><a class="brand footer-brand" href="#home" data-view="home"><span class="brand-mark">✳</span><span>ART <i>&</i> CRAFT <b>HUB</b></span></a><p>CREATE. DISCOVER. SELL.</p><span>© <span id="year"></span> ART & CRAFT HUB</span></footer>
+  <div class="purchase-overlay hidden" id="purchaseOverlay" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+    <div class="purchase-card">
+      <button class="modal-x" id="closePurchase" aria-label="Close">×</button>
+      <div class="purchase-icon">✦</div>
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h2 id="purchaseTitle">Added to your bag!</h2>
+      <p id="purchaseMessage">Your selected creation is waiting in your shopping bag.</p>
+      <div class="purchase-actions"><button class="button button-dark" id="purchaseGoCart">Go to cart ↗</button><button class="button button-light" id="purchaseContinue">Continue shopping</button></div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
